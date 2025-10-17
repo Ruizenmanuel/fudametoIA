@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fundamentos de la Inteligencia Artificial</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        .student-name {
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+        
+        .subject-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .container {
+            display: flex;
+            max-width: 1200px;
+            margin: 30px auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .sidebar {
+            width: 280px;
+            background-color: #2c3e50;
+            color: white;
+            padding: 25px 0;
+        }
+        
+        .content {
+            flex: 1;
+            padding: 30px;
+        }
+        
+        .index-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding: 0 25px;
+            color: #fdbb2d;
+        }
+        
+        .index-list {
+            list-style-type: none;
+        }
+        
+        .index-item {
+            margin-bottom: 5px;
+        }
+        
+        .index-link {
+            display: block;
+            padding: 12px 25px;
+            color: #ecf0f1;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+        
+        .index-link:hover {
+            background-color: #34495e;
+            border-left: 3px solid #fdbb2d;
+            color: #fdbb2d;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eaeaea;
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            color: #1a2a6c;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #fdbb2d;
+        }
+        
+        .section-content {
+            font-size: 1.1rem;
+            text-align: justify;
+        }
+        
+        .highlight {
+            background-color: #fff9c4;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-weight: 500;
+        }
+        
+        .definition-box {
+            background-color: #e8f4fd;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .example-box {
+            background-color: #f0f7f0;
+            border-left: 4px solid #2ecc71;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #2c3e50;
+            color: white;
+            margin-top: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+            }
+            
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .student-name {
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="student-name">Enmanuel Torres (Cd) 27.841.823</div>
+        <div class="subject-title">Inteligencia Artificial</div>
+    </header>
+    
+    <div class="container">
+        <aside class="sidebar">
+            <h2 class="index-title">Índice </h2>
+            <ul class="index-list">
+                <li class="index-item"><a href="#introduccion" class="index-link">1. Introducción a la IA</a></li>
+                <li class="index-item"><a href="#historia" class="index-link">2. Historia de la IA</a></li>
+                <li class="index-item"><a href="#enfoques" class="index-link">3. Enfoques de la IA</a></li>
+                <li class="index-item"><a href="#tipos" class="index-link">4. Tipos de IA</a></li>
+                <li class="index-item"><a href="#aplicaciones" class="index-link">5. Aplicaciones</a></li>
+                <li class="index-item"><a href="#futuro" class="index-link">6. Futuro de la IA</a></li>
+                <li class="index-item"><a href="#etica" class="index-link">7. Consideraciones Éticas</a></li>
+            </ul>
+        </aside>
+        
+        <main class="content">
+            <section id="introduccion" class="section">
+                <h2 class="section-title">1. Introducción a la Inteligencia Artificial</h2>
+                <div class="section-content">
+                    <p>La <span class="highlight">Inteligencia Artificial (IA)</span> es una rama de la informática que se centra en crear sistemas capaces de realizar tareas que normalmente requieren inteligencia humana. Estos sistemas pueden aprender, razonar, percibir y tomar decisiones basadas en datos.</p>
+                    
+                    <div class="definition-box">
+                        <p><strong>Definición:</strong> La IA es la simulación de procesos de inteligencia humana por parte de máquinas, especialmente sistemas informáticos. Estos procesos incluyen el aprendizaje, el razonamiento y la autocorrección.</p>
+                    </div>
+                    
+                    <p>El objetivo principal de la IA es desarrollar máquinas que puedan funcionar de manera autónoma y adaptarse a nuevas situaciones, resolviendo problemas complejos de manera eficiente.</p>
+                </div>
+            </section>
+            
+            <section id="historia" class="section">
+                <h2 class="section-title">2. Historia de la Inteligencia Artificial</h2>
+                <div class="section-content">
+                    <p>La historia de la IA se remonta a la antigüedad, con mitos e historias sobre seres artificiales dotados de inteligencia. Sin embargo, como campo científico, la IA tiene sus orígenes en la década de 1950.</p>
+                    
+                    <ul>
+                        <li><strong>1950:</strong> Alan Turing publica "Computing Machinery and Intelligence", proponiendo la prueba de Turing.</li>
+                        <li><strong>1956:</strong> Se acuña el término "Inteligencia Artificial" en la Conferencia de Dartmouth.</li>
+                        <li><strong>1960s-1970s:</strong> Desarrollo de los primeros sistemas expertos y programas de resolución de problemas.</li>
+                        <li><strong>1980s:</strong> Resurgimiento de la IA con sistemas expertos comerciales.</li>
+                        <li><strong>1990s-presente:</strong> Avances en aprendizaje automático y redes neuronales, impulsados por el aumento de la potencia computacional y los grandes volúmenes de datos.</li>
+                    </ul>
+                </div>
+            </section>
+            
+            <section id="enfoques" class="section">
+                <h2 class="section-title">3. Enfoques de la Inteligencia Artificial</h2>
+                <div class="section-content">
+                    <p>Existen diferentes enfoques para desarrollar sistemas de IA:</p>
+                    
+                    <h3>IA Simbólica</h3>
+                    <p>Se basa en la representación del conocimiento mediante símbolos y reglas lógicas. Los sistemas expertos son un ejemplo de este enfoque.</p>
+                    
+                    <h3>IA Conexionista</h3>
+                    <p>Se inspira en el funcionamiento del cerebro humano, utilizando redes neuronales artificiales para procesar información.</p>
+                    
+                    <h3>IA Evolutiva</h3>
+                    <p>Aplica principios de la evolución biológica, como algoritmos genéticos, para encontrar soluciones a problemas complejos.</p>
+                    
+                    <h3>IA Conductista</h3>
+                    <p>Se centra en el comportamiento observable de los sistemas inteligentes y en cómo interactúan con su entorno.</p>
+                </div>
+            </section>
+            
+            <section id="tipos" class="section">
+                <h2 class="section-title">4. Tipos de Inteligencia Artificial</h2>
+                <div class="section-content">
+                    <p>La IA puede clasificarse en diferentes categorías según sus capacidades:</p>
+                    
+                    <h3>IA Débil (o Estrecha)</h3>
+                    <p>Diseñada para realizar una tarea específica. La mayoría de las aplicaciones actuales de IA son de este tipo (asistentes virtuales, sistemas de recomendación, etc.).</p>
+                    
+                    <h3>IA Fuerte (o General)</h3>
+                    <p>Capaz de entender, aprender y aplicar su inteligencia a una amplia gama de problemas, similar a la inteligencia humana. Aún es un objetivo en desarrollo.</p>
+                    
+                    <h3>Superinteligencia</h3>
+                    <p>Una forma hipotética de IA que superaría la inteligencia humana en todos los aspectos. Es un concepto teórico que plantea importantes cuestiones éticas.</p>
+                </div>
+            </section>
+            
+            <section id="aplicaciones" class="section">
+                <h2 class="section-title">5. Aplicaciones de la Inteligencia Artificial</h2>
+                <div class="section-content">
+                    <p>La IA tiene aplicaciones en prácticamente todos los sectores:</p>
+                    
+                    <div class="example-box">
+                        <p><strong>Medicina:</strong> Diagnóstico de enfermedades, descubrimiento de fármacos, cirugía asistida por robots.</p>
+                    </div>
+                    
+                    <div class="example-box">
+                        <p><strong>Transporte:</strong> Vehículos autónomos, optimización de rutas, sistemas de gestión del tráfico.</p>
+                    </div>
+                    
+                    <div class="example-box">
+                        <p><strong>Finanzas:</strong> Detección de fraudes, trading algorítmico, evaluación de riesgos crediticios.</p>
+                    </div>
+                    
+                    <div class="example-box">
+                        <p><strong>Educación:</strong> Sistemas de tutoría inteligente, personalización del aprendizaje, evaluación automática.</p>
+                    </div>
+                    
+                    <div class="example-box">
+                        <p><strong>Entretenimiento:</strong> Recomendación de contenido, generación de música y arte, videojuegos adaptativos.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="futuro" class="section">
+                <h2 class="section-title">6. Futuro de la Inteligencia Artificial</h2>
+                <div class="section-content">
+                    <p>El futuro de la IA promete avances significativos en diversas áreas:</p>
+                    
+                    <ul>
+                        <li><strong>IA Explicable:</strong> Desarrollo de sistemas cuyas decisiones puedan ser comprendidas y explicadas por humanos.</li>
+                        <li><strong>IA General:</strong> Avances hacia sistemas capaces de realizar cualquier tarea intelectual que un ser humano puede hacer.</li>
+                        <li><strong>IA en la creatividad:</strong> Sistemas que puedan generar arte, música y literatura de alta calidad.</li>
+                        <li><strong>Robótica avanzada:</strong> Integración de IA en robots para tareas complejas en entornos no estructurados.</li>
+                        <li><strong>Interfaces cerebro-computadora:</strong> Conexión directa entre el cerebro humano y sistemas de IA.</li>
+                    </ul>
+                </div>
+            </section>
+            
+            <section id="etica" class="section">
+                <h2 class="section-title">7. Consideraciones Éticas de la Inteligencia Artificial</h2>
+                <div class="section-content">
+                    <p>El desarrollo de la IA plantea importantes cuestiones éticas que deben abordarse:</p>
+                    
+                    <h3>Sesgos y Equidad</h3>
+                    <p>Los sistemas de IA pueden perpetuar y amplificar sesgos presentes en los datos de entrenamiento, lo que puede llevar a decisiones discriminatorias.</p>
+                    
+                    <h3>Privacidad</h3>
+                    <p>La IA requiere grandes cantidades de datos, lo que plantea preocupaciones sobre la recolección y uso de información personal.</p>
+                    
+                    <h3>Responsabilidad</h3>
+                    <p>Cuando un sistema de IA toma una decisión errónea, es difícil determinar quién es responsable: el desarrollador, el usuario o el propio sistema.</p>
+                    
+                    <h3>Impacto Laboral</h3>
+                    <p>La automatización impulsada por la IA podría desplazar muchos puestos de trabajo, requiriendo una reconversión laboral masiva.</p>
+                    
+                    <h3>Control y Seguridad</h3>
+                    <p>Es crucial garantizar que los sistemas de IA avanzados permanezcan bajo control humano y se utilicen para fines beneficiosos.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <footer class="footer">
+        <p>Informe sobre Fundamentos de la Inteligencia Artificial - © 2025</p>
+    </footer>
+</body>
+</html>
